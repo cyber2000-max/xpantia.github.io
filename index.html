@@ -1,0 +1,250 @@
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans); }
+  .page {
+    min-height: 600px;
+    background: linear-gradient(135deg, #1a3d1a 0%, #2d5a2d 50%, #1a3d1a 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .deco {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 8px;
+    background: repeating-linear-gradient(90deg, #c8a84b 0px, #c8a84b 20px, #8b1a1a 20px, #8b1a1a 40px, #1a5c1a 40px, #1a5c1a 60px, #c8a84b 60px);
+  }
+  .deco-bottom {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 8px;
+    background: repeating-linear-gradient(90deg, #c8a84b 0px, #c8a84b 20px, #8b1a1a 20px, #8b1a1a 40px, #1a5c1a 40px, #1a5c1a 60px, #c8a84b 60px);
+  }
+  .card {
+    background: #f5f0e8;
+    border-radius: 16px;
+    padding: 2.5rem 2rem;
+    width: 100%;
+    max-width: 380px;
+    border: 2px solid #c8a84b;
+    position: relative;
+  }
+  .logo-area {
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+  .logo-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 0.75rem;
+  }
+  .brand-name {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1a3d1a;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-family: Georgia, serif;
+  }
+  .brand-sub {
+    font-size: 12px;
+    color: #6b5a3a;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 1rem 0 1.5rem;
+  }
+  .divider-line { flex: 1; height: 1px; background: #c8a84b; }
+  .divider-text { font-size: 11px; color: #8b6914; letter-spacing: 2px; text-transform: uppercase; }
+  .form-group { margin-bottom: 1rem; }
+  .form-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: #3a2e1a;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .form-input {
+    width: 100%;
+    padding: 10px 14px 10px 38px;
+    border: 1.5px solid #c8a84b;
+    border-radius: 8px;
+    background: #fffdf7;
+    color: #1a1a1a;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+    font-family: var(--font-sans);
+  }
+  .form-input:focus { border-color: #1a3d1a; }
+  .input-wrap { position: relative; }
+  .input-icon {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #8b6914;
+    font-size: 16px;
+    pointer-events: none;
+  }
+  .toggle-pwd {
+    position: absolute;
+    right: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #8b6914;
+    font-size: 16px;
+    padding: 0;
+  }
+  .forgot {
+    text-align: right;
+    margin-top: 4px;
+  }
+  .forgot a {
+    font-size: 12px;
+    color: #8b6914;
+    text-decoration: none;
+  }
+  .forgot a:hover { text-decoration: underline; }
+  .btn-login {
+    width: 100%;
+    padding: 12px;
+    background: #1a3d1a;
+    color: #f5f0e8;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 1.25rem;
+    transition: background 0.2s, transform 0.1s;
+    font-family: var(--font-sans);
+  }
+  .btn-login:hover { background: #2d5a2d; }
+  .btn-login:active { transform: scale(0.98); }
+  .register {
+    text-align: center;
+    margin-top: 1.25rem;
+    font-size: 13px;
+    color: #6b5a3a;
+  }
+  .register a { color: #1a3d1a; font-weight: 600; text-decoration: none; }
+  .register a:hover { text-decoration: underline; }
+  .msg {
+    display: none;
+    margin-top: 1rem;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    text-align: center;
+  }
+  .msg.error { background: #fde8e8; color: #8b1a1a; border: 1px solid #e8a0a0; display: block; }
+  .msg.success { background: #e8f5e8; color: #1a5c1a; border: 1px solid #a0c8a0; display: block; }
+  .chili { font-size: 22px; }
+</style>
+
+<div class="page">
+  <div class="deco"></div>
+  <div class="deco-bottom"></div>
+  <div class="card">
+    <div class="logo-area">
+      <div class="logo-icon">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="30" fill="#1a3d1a" stroke="#c8a84b" stroke-width="2.5"/>
+          <text x="32" y="24" text-anchor="middle" font-size="9" fill="#c8a84b" font-family="Georgia,serif" font-weight="700" letter-spacing="1">RESTAURANTE</text>
+          <text x="32" y="38" text-anchor="middle" font-size="15" fill="#f5f0e8" font-family="Georgia,serif" font-weight="700" letter-spacing="2">BAR</text>
+          <path d="M14 44 Q32 40 50 44" stroke="#c8a84b" stroke-width="1.5" fill="none"/>
+        </svg>
+      </div>
+      <div class="brand-name">Xpantia</div>
+      <div class="brand-sub">Restaurante Bar</div>
+    </div>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <div class="divider-text">Acceso clientes</div>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Correo electrónico</label>
+      <div class="input-wrap">
+        <i class="ti ti-mail input-icon" aria-hidden="true"></i>
+        <input type="email" class="form-input" id="email" placeholder="tu@correo.com" autocomplete="email">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Contraseña</label>
+      <div class="input-wrap">
+        <i class="ti ti-lock input-icon" aria-hidden="true"></i>
+        <input type="password" class="form-input" id="password" placeholder="••••••••" autocomplete="current-password">
+        <button class="toggle-pwd" onclick="togglePwd()" type="button" aria-label="Mostrar contraseña">
+          <i class="ti ti-eye" id="eye-icon" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="forgot"><a href="#">¿Olvidaste tu contraseña?</a></div>
+    </div>
+
+    <button class="btn-login" onclick="handleLogin()">Iniciar sesión</button>
+
+    <div class="msg" id="msg"></div>
+
+    <p class="register">¿No tienes cuenta? <a href="#">Regístrate aquí</a></p>
+  </div>
+</div>
+
+<script>
+function togglePwd() {
+  const inp = document.getElementById('password');
+  const icon = document.getElementById('eye-icon');
+  if (inp.type === 'password') {
+    inp.type = 'text';
+    icon.className = 'ti ti-eye-off';
+  } else {
+    inp.type = 'password';
+    icon.className = 'ti ti-eye';
+  }
+}
+
+function handleLogin() {
+  const email = document.getElementById('email').value.trim();
+  const pass = document.getElementById('password').value;
+  const msg = document.getElementById('msg');
+  msg.className = 'msg';
+  msg.textContent = '';
+
+  if (!email || !pass) {
+    msg.className = 'msg error';
+    msg.textContent = 'Por favor completa todos los campos.';
+    return;
+  }
+  if (!email.includes('@')) {
+    msg.className = 'msg error';
+    msg.textContent = 'Ingresa un correo electrónico válido.';
+    return;
+  }
+  if (pass.length < 6) {
+    msg.className = 'msg error';
+    msg.textContent = 'La contraseña debe tener al menos 6 caracteres.';
+    return;
+  }
+  msg.className = 'msg success';
+  msg.textContent = '¡Bienvenido a Xpantia! Redirigiendo...';
+}
+</script>
